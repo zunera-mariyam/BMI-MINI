@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -178,73 +177,207 @@ body {
   opacity: .85;
 }
 
-/* Blue eye breathing */
+/* Normal eye breathing */
 
 .normal .eye {
   animation: blueBreathing 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes blueBreathing {
-  from {
-    transform: scale(.97);
-  }
-  to {
-    transform: scale(1.045);
-  }
+  from { transform: scale(.97); }
+  to { transform: scale(1.045); }
 }
 
-/* Light purple greeting/farewell eye animation */
+/* Expressions and animations from the supplied MiniBot face */
 
-.pink .eye,
-.pink-talking .eye {
-  background: #D6B8FF;
-  box-shadow:
-    0 0 18px #D6B8FF,
-    0 0 42px #B987FF,
-    0 0 75px rgba(185,135,255,.65);
-  border-radius: 46% 46% 44% 44%;
-  animation: pinkPulse .8s ease-in-out infinite alternate;
+.blink .eye {
+  height: 4% !important;
+  border-radius: 50px !important;
+  transform: scaleX(1.08);
+  animation: none !important;
 }
 
-@keyframes pinkPulse {
-  from {
-    transform: scale(.96);
-  }
-  to {
-    transform: scale(1.07);
-  }
+.blink .eye::after,
+.blink .eye::before {
+  opacity: 0;
 }
 
-/* Mouth */
-
-.mouth-container {
-  height: 14%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 2%;
+.happy .eye {
+  height: 46%;
+  border-radius: 55% 55% 18% 18%;
+  transform: translateY(-4%);
 }
 
-.mouth {
-  width: 46px;
-  height: 14px;
+.happy .cheeks {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.happy .mouth {
+  width: 42px;
+  height: 16px;
   border-bottom: 4px solid #00e1ff;
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 4px 12px rgba(0,225,255,.5);
-  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  border-radius: 0 0 24px 24px;
 }
 
-/* Talking animation */
+.surprised .eye {
+  height: 112%;
+  width: 105%;
+  border-radius: 50%;
+}
 
-.talking .eye,
-.pink-talking .eye {
+.surprised .mouth {
+  width: 18px;
+  height: 18px;
+  border: 3.5px solid #00e1ff;
+  border-radius: 50%;
+  background: rgba(0,225,255,.15);
+}
+
+.sleepy .eye {
+  height: 22%;
+  border-radius: 30px;
+  opacity: .75;
+}
+
+.sleepy .eye::after,
+.sleepy .eye::before {
+  opacity: .3;
+}
+
+.sleepy .mouth {
+  width: 20px;
+  height: 6px;
+  border-bottom: 3px solid rgba(0,225,255,.6);
+  border-radius: 50%;
+}
+
+.sad .eye {
+  height: 68%;
+  border-radius: 45% 45% 60% 60%;
+}
+
+.sad .eye-wrapper:first-child .eye {
+  transform: rotate(-10deg);
+}
+
+.sad .eye-wrapper:last-child .eye {
+  transform: rotate(10deg);
+}
+
+.sad .mouth {
+  width: 32px;
+  height: 10px;
+  border-bottom: none;
+  border-top: 3.5px solid #00e1ff;
+  border-radius: 20px 20px 0 0;
+  transform: translateY(4px);
+}
+
+.angry .eye {
+  height: 62%;
+  border-radius: 20% 20% 55% 55%;
+}
+
+.angry .eye-wrapper:first-child .eye {
+  transform: rotate(10deg);
+}
+
+.angry .eye-wrapper:last-child .eye {
+  transform: rotate(-10deg);
+}
+
+.angry .mouth {
+  width: 28px;
+  height: 4px;
+  border-bottom: 3.5px solid #00e1ff;
+  border-radius: 4px;
+}
+
+.love .eye {
+  background: #ff69c9;
+  box-shadow:
+    0 0 18px #ff69c9,
+    0 0 42px #ff2a9d,
+    0 0 75px rgba(255,42,157,.6);
+  border-radius: 48%;
+  animation: heartPulse .8s ease-in-out infinite alternate;
+}
+
+.love .cheeks {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.love .mouth {
+  width: 38px;
+  height: 15px;
+  border-bottom: 4px solid #ff69c9;
+  box-shadow: 0 4px 12px rgba(255,105,201,.6);
+  border-radius: 0 0 22px 22px;
+}
+
+@keyframes heartPulse {
+  from { transform: scale(.96); }
+  to { transform: scale(1.06); }
+}
+
+.excited .eye {
+  height: 106%;
+  width: 104%;
+  animation: excitedBounce .45s ease-in-out infinite alternate;
+}
+
+.excited .cheeks {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.excited .mouth {
+  width: 44px;
+  height: 20px;
+  border: 3.5px solid #00e1ff;
+  background: rgba(0,225,255,.2);
+  border-radius: 8px 8px 24px 24px;
+}
+
+@keyframes excitedBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-5px) scale(1.03); }
+}
+
+.confused .eye-wrapper:first-child .eye {
+  height: 95%;
+  transform: rotate(8deg) translateY(-4px);
+}
+
+.confused .eye-wrapper:last-child .eye {
+  height: 62%;
+  transform: rotate(-8deg) translateY(4px);
+}
+
+.confused .mouth {
+  width: 24px;
+  height: 8px;
+  border-bottom: 3.5px solid #00e1ff;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+/* Speaking animation */
+
+.talking .eye {
   height: 82%;
   border-radius: 52% 52% 24% 24%;
   animation: talkEyes .35s ease-in-out infinite alternate;
 }
 
-.talking .mouth,
-.pink-talking .mouth {
+.talking .cheeks {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.talking .mouth {
   width: 36px;
   height: 18px;
   border: 3.5px solid #00e1ff;
@@ -253,13 +386,22 @@ body {
   animation: talkMouth .16s ease-in-out infinite alternate;
 }
 
+.love.talking .eye {
+  background: #ff69c9;
+  box-shadow:
+    0 0 18px #ff69c9,
+    0 0 42px #ff2a9d,
+    0 0 75px rgba(255,42,157,.6);
+}
+
+.love.talking .mouth {
+  border-color: #ff69c9;
+  box-shadow: 0 4px 12px rgba(255,105,201,.6);
+}
+
 @keyframes talkEyes {
-  from {
-    transform: scaleY(.94);
-  }
-  to {
-    transform: scaleY(1.05);
-  }
+  from { transform: scaleY(.94); }
+  to { transform: scaleY(1.05); }
 }
 
 @keyframes talkMouth {
@@ -273,30 +415,6 @@ body {
     width: 38px;
     border-radius: 8px 8px 24px 24px;
   }
-}
-
-/* Light purple greeting/farewell mouth */
-
-.pink .mouth {
-  width: 48px;
-  height: 18px;
-  border-bottom: 4px solid #D6B8FF;
-  box-shadow: 0 4px 12px rgba(214,184,255,.6);
-  border-radius: 0 0 22px 22px;
-}
-
-/* Blink */
-
-.blink .eye {
-  height: 4% !important;
-  border-radius: 50px !important;
-  transform: scaleX(1.08);
-  animation: none !important;
-}
-
-.blink .eye::after,
-.blink .eye::before {
-  opacity: 0;
 }
 
 /* Status text */
@@ -363,6 +481,11 @@ body {
         </div>
       </div>
 
+      <div class="cheeks">
+        <div class="cheek"></div>
+        <div class="cheek"></div>
+      </div>
+
       <div class="mouth-container">
         <div class="mouth"></div>
       </div>
@@ -379,7 +502,7 @@ body {
 <script>
 
 /* =====================================
-   ELIOS FACE CONTROL
+   MINIBOT FACE AND EXPRESSION CONTROL
 ===================================== */
 
 const face = document.getElementById("face");
@@ -390,56 +513,55 @@ let speaking = false;
 let pinkActive = false;
 let currentExpression = "normal";
 let blinkTimer = null;
+let manualExpression = null;
+
+const expressionNames = [
+  "normal", "happy", "surprised", "sleepy", "sad",
+  "angry", "love", "excited", "confused", "talking"
+];
 
 function updateMiniBotFace() {
+  face.classList.remove(...expressionNames, "blink");
 
-  face.classList.remove(
-    "normal",
-    "talking",
-    "pink",
-    "pink-talking",
-    "blink"
-  );
-
-  if (pinkActive && speaking) {
-    face.classList.add("pink-talking");
-    currentExpression = "pink-talking";
-
-  } else if (pinkActive) {
-    face.classList.add("pink");
-    currentExpression = "pink";
-
-  } else if (speaking) {
-    face.classList.add("talking");
-    currentExpression = "talking";
-
+  if (manualExpression && manualExpression !== "normal") {
+    face.classList.add(manualExpression);
+    currentExpression = manualExpression;
   } else {
-    face.classList.add("normal");
-    currentExpression = "normal";
+    if (pinkActive) face.classList.add("love");
+    if (speaking) face.classList.add("talking");
+    if (!pinkActive && !speaking) face.classList.add("normal");
+
+    currentExpression = pinkActive
+      ? (speaking ? "love talking" : "love")
+      : (speaking ? "talking" : "normal");
   }
 }
 
 window.setBotMode = function(mode) {
+  const aliases = {
+    idle: "normal",
+    listening: "normal",
+    thinking: "confused",
+    greeting: "love",
+    welcome: "love",
+    speaking: "talking",
+    talking: "talking",
+    curious: "confused"
+  };
 
-  if (
-    mode === "greeting" ||
-    mode === "welcome" ||
-    mode === "love"
-  ) {
-    pinkActive = true;
-    speaking = false;
+  const selected = aliases[mode] || mode;
 
-  } else if (
-    mode === "speaking" ||
-    mode === "talking"
-  ) {
+  if (!expressionNames.includes(selected)) return;
+
+  if (selected === "talking") {
+    manualExpression = null;
     speaking = true;
-
   } else {
     speaking = false;
-    pinkActive = false;
+    manualExpression = selected === "normal" ? null : selected;
   }
 
+  pinkActive = selected === "love";
   updateMiniBotFace();
 };
 
@@ -449,35 +571,35 @@ window.botThink = () => window.setBotMode("thinking");
 window.botSpeak = () => window.setBotMode("speaking");
 window.botGreeting = () => window.setBotMode("greeting");
 window.botWelcome = () => window.setBotMode("welcome");
-
+window.botHappy = () => window.setBotMode("happy");
+window.botExcited = () => window.setBotMode("excited");
+window.botSurprised = () => window.setBotMode("surprised");
+window.botSad = () => window.setBotMode("sad");
+window.botConfused = () => window.setBotMode("confused");
+window.botLove = () => window.setBotMode("love");
+window.botSleepy = () => window.setBotMode("sleepy");
+window.botAngry = () => window.setBotMode("angry");
 
 /* =====================================
    BLINK AND EYE TRACKING
 ===================================== */
 
 function triggerBlink() {
-
   if (!speaking) {
-
     face.classList.add("blink");
 
     setTimeout(() => {
-
       face.classList.remove("blink");
 
       if (Math.random() < 0.25) {
-
         setTimeout(() => {
-
           face.classList.add("blink");
 
           setTimeout(() => {
             face.classList.remove("blink");
           }, 140);
-
         }, 160);
       }
-
     }, 150);
   }
 
@@ -488,7 +610,6 @@ function triggerBlink() {
 }
 
 document.addEventListener("mousemove", (event) => {
-
   if (speaking) return;
 
   const rect = face.getBoundingClientRect();
@@ -523,7 +644,6 @@ document.addEventListener("mouseleave", () => {
 setTimeout(triggerBlink, 1500);
 updateMiniBotFace();
 
-
 /* =====================================
    GEMINI LIVE CONFIGURATION
 ===================================== */
@@ -555,13 +675,11 @@ function showStatus(message) {
   console.log("[MiniBot]", message);
 }
 
-
 /* =====================================
    GREETING AND FAREWELL DETECTION
 ===================================== */
 
 function isSpecialMiniBotPhrase(text) {
-
   const phrase = text
     .toLowerCase()
     .replace(/[’']/g, "'")
@@ -601,11 +719,9 @@ function isSpecialMiniBotPhrase(text) {
 }
 
 function checkMiniBotOutputPhrase(text) {
-
   minibotOutputText += " " + text;
 
   if (isSpecialMiniBotPhrase(minibotOutputText)) {
-
     pinkActive = true;
     updateMiniBotFace();
 
@@ -617,7 +733,6 @@ function checkMiniBotOutputPhrase(text) {
 }
 
 function finishMiniBotFaceAfterAudio() {
-
   const remaining = audioContext
     ? Math.max(
         0,
@@ -630,37 +745,28 @@ function finishMiniBotFaceAfterAudio() {
   }
 
   pinkResetTimer = setTimeout(() => {
-
     pinkActive = false;
     speaking = false;
-
     updateMiniBotFace();
-
     pinkResetTimer = null;
-
   }, remaining * 1000 + 250);
 }
-
 
 /* =====================================
    AUDIO CONVERSION
 ===================================== */
 
 function resampleTo16k(input, inputRate) {
-
   if (inputRate === 16000) return input;
 
   const ratio = inputRate / 16000;
   const newLength = Math.floor(input.length / ratio);
-
   const result = new Float32Array(newLength);
 
   for (let i = 0; i < newLength; i++) {
-
     const position = i * ratio;
     const left = Math.floor(position);
     const right = Math.min(left + 1, input.length - 1);
-
     const fraction = position - left;
 
     result[i] =
@@ -672,11 +778,9 @@ function resampleTo16k(input, inputRate) {
 }
 
 function floatTo16BitPCM(input) {
-
   const output = new Int16Array(input.length);
 
   for (let i = 0; i < input.length; i++) {
-
     const sample = Math.max(-1, Math.min(1, input[i]));
 
     output[i] =
@@ -689,7 +793,6 @@ function floatTo16BitPCM(input) {
 }
 
 function pcmToBase64(pcm) {
-
   const bytes = new Uint8Array(
     pcm.buffer,
     pcm.byteOffset,
@@ -699,7 +802,6 @@ function pcmToBase64(pcm) {
   let binary = "";
 
   for (let i = 0; i < bytes.length; i += 0x8000) {
-
     binary += String.fromCharCode(
       ...bytes.subarray(
         i,
@@ -711,13 +813,11 @@ function pcmToBase64(pcm) {
   return btoa(binary);
 }
 
-
 /* =====================================
    PLAY GEMINI AUDIO
 ===================================== */
 
 function playGeminiAudio(base64) {
-
   if (!audioContext) return;
 
   const binary = atob(base64);
@@ -728,7 +828,6 @@ function playGeminiAudio(base64) {
   }
 
   const sampleCount = Math.floor(bytes.length / 2);
-
   if (!sampleCount) return;
 
   const view = new DataView(
@@ -752,7 +851,6 @@ function playGeminiAudio(base64) {
   buffer.copyToChannel(samples, 0);
 
   const source = audioContext.createBufferSource();
-
   source.buffer = buffer;
   source.connect(audioContext.destination);
 
@@ -769,18 +867,15 @@ function playGeminiAudio(base64) {
   }
 
   source.start(audioNextStart);
-
   audioNextStart += buffer.duration;
 }
 
 function stopPlayback() {
-
   audioNextStart = audioContext
     ? audioContext.currentTime
     : 0;
 
   for (const source of activeAudioSources) {
-
     try {
       source.stop();
     } catch (_) {}
@@ -799,13 +894,11 @@ function stopPlayback() {
   updateMiniBotFace();
 }
 
-
 /* =====================================
    MICROPHONE
 ===================================== */
 
 async function startMicrophone() {
-
   if (micReady) return;
 
   showStatus("Requesting microphone permission...");
@@ -828,7 +921,6 @@ async function startMicrophone() {
   );
 
   micProcessor.onaudioprocess = (event) => {
-
     if (
       !ws ||
       ws.readyState !== WebSocket.OPEN ||
@@ -868,12 +960,10 @@ async function startMicrophone() {
   micReady = true;
 
   showStatus("Listening! Speak to MiniBot.");
-
   updateMiniBotFace();
 }
 
 function stopMicrophone() {
-
   micReady = false;
 
   if (micProcessor) {
@@ -898,21 +988,17 @@ function stopMicrophone() {
   }
 }
 
-
 /* =====================================
    CONNECT TO GEMINI LIVE
 ===================================== */
 
 async function startBot() {
-
   if (isStarting || isConnected) return;
 
   isStarting = true;
-
   face.removeEventListener("click", startBot);
 
   try {
-
     showStatus("Starting MiniBot...");
 
     if (
@@ -962,21 +1048,16 @@ async function startBot() {
     ws = new WebSocket(wsURL);
 
     setupTimer = setTimeout(() => {
-
       if (!isConnected) {
-
         showStatus(
           "Gemini setup timed out. Please refresh and retry."
         );
       }
-
     }, 20000);
-
 
     /* WebSocket opened */
 
     ws.onopen = () => {
-
       showStatus("Connected. Configuring MiniBot...");
 
       ws.send(JSON.stringify({
@@ -989,15 +1070,12 @@ async function startBot() {
       }));
     };
 
-
     /* Receive Gemini messages */
 
     ws.onmessage = async (event) => {
-
       let message;
 
       try {
-
         const raw = event.data instanceof Blob
           ? await event.data.text()
           : event.data;
@@ -1005,29 +1083,23 @@ async function startBot() {
         message = JSON.parse(raw);
 
       } catch (error) {
-
         showStatus("Could not read Gemini's response.");
         console.error(error);
-
         return;
       }
 
       if (message.error) {
-
         showStatus(
           "Gemini error: " + JSON.stringify(message.error)
         );
 
         console.error(message.error);
-
         return;
       }
-
 
       /* Setup complete */
 
       if (message.setupComplete) {
-
         clearTimeout(setupTimer);
 
         isConnected = true;
@@ -1053,13 +1125,10 @@ async function startBot() {
         return;
       }
 
-
       /* Server content */
 
       if (message.serverContent) {
-
         const content = message.serverContent;
-
 
         /* Read MiniBot's spoken output transcription */
 
@@ -1067,26 +1136,19 @@ async function startBot() {
           content.outputTranscription &&
           content.outputTranscription.text
         ) {
-
           checkMiniBotOutputPhrase(
             content.outputTranscription.text
           );
         }
 
-
         /* Handle interruptions */
 
         if (content.interrupted) {
-
           stopPlayback();
-
           minibotOutputText = "";
-
           showStatus("Listening!");
-
           return;
         }
-
 
         /* Audio output */
 
@@ -1094,17 +1156,15 @@ async function startBot() {
           content.modelTurn &&
           content.modelTurn.parts
         ) {
-
           for (const part of content.modelTurn.parts) {
-
             if (
               part.inlineData &&
               part.inlineData.data
             ) {
-
               showStatus("MiniBot is speaking...");
 
               speaking = true;
+              manualExpression = null;
               updateMiniBotFace();
 
               playGeminiAudio(part.inlineData.data);
@@ -1112,53 +1172,43 @@ async function startBot() {
           }
         }
 
-
         /* End of MiniBot's response */
 
         if (content.turnComplete) {
-
           finishMiniBotFaceAfterAudio();
 
           minibotOutputText = "";
 
           if (!welcomeFinished) {
-
             welcomeFinished = true;
 
             try {
-
               await startMicrophone();
 
             } catch (error) {
-
               showStatus(
                 "Microphone error: " + error.message
               );
             }
 
           } else {
-
             showStatus("Listening! Speak to MiniBot.");
           }
         }
       }
     };
 
-
     /* WebSocket error */
 
     ws.onerror = () => {
-
       showStatus(
         "WebSocket connection error. Check internet or Gemini access."
       );
     };
 
-
     /* WebSocket closed */
 
     ws.onclose = (event) => {
-
       clearTimeout(setupTimer);
 
       showStatus(
@@ -1173,7 +1223,6 @@ async function startBot() {
       stopPlayback();
 
       if (!welcomeFinished) {
-
         face.addEventListener(
           "click",
           startBot,
@@ -1183,9 +1232,7 @@ async function startBot() {
     };
 
   } catch (error) {
-
     showStatus("MiniBot error: " + error.message);
-
     console.error(error);
 
     stopMicrophone();
@@ -1197,7 +1244,6 @@ async function startBot() {
     }
 
     if (audioContext) {
-
       try {
         await audioContext.close();
       } catch (_) {}
@@ -1214,14 +1260,12 @@ async function startBot() {
     );
 
   } finally {
-
     isStarting = false;
   }
 }
 
-
 /* =====================================
-   START ELIOS WITH ONE TAP
+   START MINIBOT WITH ONE TAP
 ===================================== */
 
 face.addEventListener(

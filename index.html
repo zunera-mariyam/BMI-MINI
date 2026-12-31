@@ -1,0 +1,1236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MiniBot AI Face</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 40%, #13334c, #040b14 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Quicksand', 'Segoe UI', Arial, sans-serif;
+  color: white;
+}
+
+.robot {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: float 3.8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Full-screen face without the surrounding rectangular frame */
+
+.face-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.face {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 30%, #091826, #02060b 85%);
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 0 45px rgba(0,180,255,.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow .4s ease;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,217,255,.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.visor-glare {
+  position: absolute;
+  top: -35%;
+  left: -10%;
+  width: 120%;
+  height: 55%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.07) 0%,
+    rgba(255,255,255,0) 100%
+  );
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Eyes */
+
+.eyes-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9%;
+  width: 100%;
+  height: 55%;
+  transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+
+.eye-wrapper {
+  width: 25%;
+  height: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform .2s ease-out;
+}
+
+.eye {
+  width: 88%;
+  height: 125%;
+  border-radius: 48% 48% 46% 46%;
+  background: #00e1ff;
+  box-shadow:
+    0 0 14px #00e1ff,
+    0 0 35px #00b8ff,
+    0 0 70px rgba(0,140,255,.65);
+  position: relative;
+
+  transition:
+    height .16s cubic-bezier(.4,0,.2,1),
+    width .28s cubic-bezier(.34,1.56,.64,1),
+    border-radius .28s ease,
+    transform .3s cubic-bezier(.34,1.56,.64,1),
+    background .35s ease,
+    box-shadow .35s ease;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  background: #fff;
+  border-radius: 50%;
+  top: 17%;
+  left: 20%;
+  opacity: .95;
+  box-shadow: 0 0 8px #fff;
+  transition: opacity .15s ease;
+}
+
+.eye::before {
+  content: "";
+  position: absolute;
+  width: 11%;
+  height: 11%;
+  background: #fff;
+  border-radius: 50%;
+  top: 44%;
+  left: 16%;
+  opacity: .85;
+}
+
+/* Blue eye breathing */
+
+.normal .eye {
+  animation: blueBreathing 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes blueBreathing {
+  from {
+    transform: scale(.97);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+/* Light purple greeting/farewell eye animation */
+
+.pink .eye,
+.pink-talking .eye {
+  background: #D6B8FF;
+  box-shadow:
+    0 0 18px #D6B8FF,
+    0 0 42px #B987FF,
+    0 0 75px rgba(185,135,255,.65);
+  border-radius: 46% 46% 44% 44%;
+  animation: pinkPulse .8s ease-in-out infinite alternate;
+}
+
+@keyframes pinkPulse {
+  from {
+    transform: scale(.96);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* Mouth */
+
+.mouth-container {
+  height: 14%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2%;
+}
+
+.mouth {
+  width: 46px;
+  height: 14px;
+  border-bottom: 4px solid #00e1ff;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 12px rgba(0,225,255,.5);
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Talking animation */
+
+.talking .eye,
+.pink-talking .eye {
+  height: 82%;
+  border-radius: 52% 52% 24% 24%;
+  animation: talkEyes .35s ease-in-out infinite alternate;
+}
+
+.talking .mouth,
+.pink-talking .mouth {
+  width: 36px;
+  height: 18px;
+  border: 3.5px solid #00e1ff;
+  background: rgba(0,225,255,.22);
+  border-radius: 10px 10px 22px 22px;
+  animation: talkMouth .16s ease-in-out infinite alternate;
+}
+
+@keyframes talkEyes {
+  from {
+    transform: scaleY(.94);
+  }
+  to {
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes talkMouth {
+  0% {
+    height: 6px;
+    width: 28px;
+    border-radius: 12px;
+  }
+  100% {
+    height: 22px;
+    width: 38px;
+    border-radius: 8px 8px 24px 24px;
+  }
+}
+
+/* Light purple greeting/farewell mouth */
+
+.pink .mouth {
+  width: 48px;
+  height: 18px;
+  border-bottom: 4px solid #D6B8FF;
+  box-shadow: 0 4px 12px rgba(214,184,255,.6);
+  border-radius: 0 0 22px 22px;
+}
+
+/* Blink */
+
+.blink .eye {
+  height: 4% !important;
+  border-radius: 50px !important;
+  transform: scaleX(1.08);
+  animation: none !important;
+}
+
+.blink .eye::after,
+.blink .eye::before {
+  opacity: 0;
+}
+
+/* Status text */
+
+.status-line {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  color: #8deaff;
+  font-size: 13px;
+  text-align: center;
+  min-height: 20px;
+  pointer-events: none;
+  z-index: 20;
+  text-shadow: 0 0 8px #000;
+}
+
+/* Landscape sizing */
+
+@media (orientation: landscape) {
+  .eye-wrapper {
+    width: 25%;
+    height: 80%;
+  }
+
+  .eyes-row {
+    gap: 9%;
+  }
+}
+
+/* Portrait fallback */
+
+@media (orientation: portrait) {
+  .eye-wrapper {
+    width: 27%;
+    height: 70%;
+  }
+
+  .eyes-row {
+    gap: 10%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="robot">
+  <div class="face-container">
+
+    <div class="face normal" id="face"
+         aria-label="Tap MiniBot to start">
+
+      <div class="visor-glare"></div>
+
+      <div class="eyes-row" id="eyesRow">
+        <div class="eye-wrapper">
+          <div class="eye"></div>
+        </div>
+
+        <div class="eye-wrapper">
+          <div class="eye"></div>
+        </div>
+      </div>
+
+      <div class="mouth-container">
+        <div class="mouth"></div>
+      </div>
+
+    </div>
+
+    <div class="status-line" id="statusLine">
+      Tap MiniBot to start
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* =====================================
+   ELIOS FACE CONTROL
+===================================== */
+
+const face = document.getElementById("face");
+const eyesRow = document.getElementById("eyesRow");
+const statusLine = document.getElementById("statusLine");
+
+let speaking = false;
+let pinkActive = false;
+let currentExpression = "normal";
+let blinkTimer = null;
+
+function updateMiniBotFace() {
+
+  face.classList.remove(
+    "normal",
+    "talking",
+    "pink",
+    "pink-talking",
+    "blink"
+  );
+
+  if (pinkActive && speaking) {
+    face.classList.add("pink-talking");
+    currentExpression = "pink-talking";
+
+  } else if (pinkActive) {
+    face.classList.add("pink");
+    currentExpression = "pink";
+
+  } else if (speaking) {
+    face.classList.add("talking");
+    currentExpression = "talking";
+
+  } else {
+    face.classList.add("normal");
+    currentExpression = "normal";
+  }
+}
+
+window.setBotMode = function(mode) {
+
+  if (
+    mode === "greeting" ||
+    mode === "welcome" ||
+    mode === "love"
+  ) {
+    pinkActive = true;
+    speaking = false;
+
+  } else if (
+    mode === "speaking" ||
+    mode === "talking"
+  ) {
+    speaking = true;
+
+  } else {
+    speaking = false;
+    pinkActive = false;
+  }
+
+  updateMiniBotFace();
+};
+
+window.botIdle = () => window.setBotMode("idle");
+window.botListen = () => window.setBotMode("listening");
+window.botThink = () => window.setBotMode("thinking");
+window.botSpeak = () => window.setBotMode("speaking");
+window.botGreeting = () => window.setBotMode("greeting");
+window.botWelcome = () => window.setBotMode("welcome");
+
+
+/* =====================================
+   BLINK AND EYE TRACKING
+===================================== */
+
+function triggerBlink() {
+
+  if (!speaking) {
+
+    face.classList.add("blink");
+
+    setTimeout(() => {
+
+      face.classList.remove("blink");
+
+      if (Math.random() < 0.25) {
+
+        setTimeout(() => {
+
+          face.classList.add("blink");
+
+          setTimeout(() => {
+            face.classList.remove("blink");
+          }, 140);
+
+        }, 160);
+      }
+
+    }, 150);
+  }
+
+  blinkTimer = setTimeout(
+    triggerBlink,
+    2200 + Math.random() * 3500
+  );
+}
+
+document.addEventListener("mousemove", (event) => {
+
+  if (speaking) return;
+
+  const rect = face.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  const deltaX = Math.max(
+    -1,
+    Math.min(
+      1,
+      (event.clientX - centerX) / (window.innerWidth / 2)
+    )
+  );
+
+  const deltaY = Math.max(
+    -1,
+    Math.min(
+      1,
+      (event.clientY - centerY) / (window.innerHeight / 2)
+    )
+  );
+
+  eyesRow.style.transform =
+    `translate(${deltaX * 14}px, ${deltaY * 10}px)`;
+});
+
+document.addEventListener("mouseleave", () => {
+  eyesRow.style.transform = "translate(0px, 0px)";
+});
+
+setTimeout(triggerBlink, 1500);
+updateMiniBotFace();
+
+
+/* =====================================
+   GEMINI LIVE CONFIGURATION
+===================================== */
+
+const MODEL = "gemini-4-live";
+
+let ws = null;
+let audioContext = null;
+
+let micStream = null;
+let micSource = null;
+let micProcessor = null;
+let micMuteGain = null;
+
+let micReady = false;
+let isStarting = false;
+let isConnected = false;
+let welcomeFinished = false;
+
+let audioNextStart = 0;
+let activeAudioSources = new Set();
+
+let minibotOutputText = "";
+let setupTimer = null;
+let pinkResetTimer = null;
+
+function showStatus(message) {
+  statusLine.textContent = message;
+  console.log("[MiniBot]", message);
+}
+
+
+/* =====================================
+   GREETING AND FAREWELL DETECTION
+===================================== */
+
+function isSpecialMiniBotPhrase(text) {
+
+  const phrase = text
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/\s+/g, " ");
+
+  const phrases = [
+    "hello",
+    "hello there",
+    "hi there",
+    "hey there",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "welcome",
+    "welcome everyone",
+    "welcome to our cs department exhibition",
+    "nice to meet you",
+    "pleased to meet you",
+    "lovely to meet you",
+    "glad to meet you",
+    "great to meet you",
+    "goodbye",
+    "bye",
+    "bye bye",
+    "bye-bye",
+    "see you",
+    "see you soon",
+    "take care",
+    "have a great day",
+    "have a wonderful day",
+    "thanks for visiting",
+    "thank you for visiting",
+    "thank you for coming"
+  ];
+
+  return phrases.some(item => phrase.includes(item));
+}
+
+function checkMiniBotOutputPhrase(text) {
+
+  minibotOutputText += " " + text;
+
+  if (isSpecialMiniBotPhrase(minibotOutputText)) {
+
+    pinkActive = true;
+    updateMiniBotFace();
+
+    if (pinkResetTimer) {
+      clearTimeout(pinkResetTimer);
+      pinkResetTimer = null;
+    }
+  }
+}
+
+function finishMiniBotFaceAfterAudio() {
+
+  const remaining = audioContext
+    ? Math.max(
+        0,
+        audioNextStart - audioContext.currentTime
+      )
+    : 0;
+
+  if (pinkResetTimer) {
+    clearTimeout(pinkResetTimer);
+  }
+
+  pinkResetTimer = setTimeout(() => {
+
+    pinkActive = false;
+    speaking = false;
+
+    updateMiniBotFace();
+
+    pinkResetTimer = null;
+
+  }, remaining * 1000 + 250);
+}
+
+
+/* =====================================
+   AUDIO CONVERSION
+===================================== */
+
+function resampleTo16k(input, inputRate) {
+
+  if (inputRate === 16000) return input;
+
+  const ratio = inputRate / 16000;
+  const newLength = Math.floor(input.length / ratio);
+
+  const result = new Float32Array(newLength);
+
+  for (let i = 0; i < newLength; i++) {
+
+    const position = i * ratio;
+    const left = Math.floor(position);
+    const right = Math.min(left + 1, input.length - 1);
+
+    const fraction = position - left;
+
+    result[i] =
+      input[left] * (1 - fraction) +
+      input[right] * fraction;
+  }
+
+  return result;
+}
+
+function floatTo16BitPCM(input) {
+
+  const output = new Int16Array(input.length);
+
+  for (let i = 0; i < input.length; i++) {
+
+    const sample = Math.max(-1, Math.min(1, input[i]));
+
+    output[i] =
+      sample < 0
+        ? sample * 32768
+        : sample * 32767;
+  }
+
+  return output;
+}
+
+function pcmToBase64(pcm) {
+
+  const bytes = new Uint8Array(
+    pcm.buffer,
+    pcm.byteOffset,
+    pcm.byteLength
+  );
+
+  let binary = "";
+
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+
+    binary += String.fromCharCode(
+      ...bytes.subarray(
+        i,
+        Math.min(i + 0x8000, bytes.length)
+      )
+    );
+  }
+
+  return btoa(binary);
+}
+
+
+/* =====================================
+   PLAY GEMINI AUDIO
+===================================== */
+
+function playGeminiAudio(base64) {
+
+  if (!audioContext) return;
+
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  const sampleCount = Math.floor(bytes.length / 2);
+
+  if (!sampleCount) return;
+
+  const view = new DataView(
+    bytes.buffer,
+    bytes.byteOffset,
+    bytes.byteLength
+  );
+
+  const samples = new Float32Array(sampleCount);
+
+  for (let i = 0; i < sampleCount; i++) {
+    samples[i] = view.getInt16(i * 2, true) / 32768;
+  }
+
+  const buffer = audioContext.createBuffer(
+    1,
+    sampleCount,
+    24000
+  );
+
+  buffer.copyToChannel(samples, 0);
+
+  const source = audioContext.createBufferSource();
+
+  source.buffer = buffer;
+  source.connect(audioContext.destination);
+
+  activeAudioSources.add(source);
+
+  source.onended = () => {
+    activeAudioSources.delete(source);
+  };
+
+  const now = audioContext.currentTime;
+
+  if (audioNextStart < now) {
+    audioNextStart = now + 0.04;
+  }
+
+  source.start(audioNextStart);
+
+  audioNextStart += buffer.duration;
+}
+
+function stopPlayback() {
+
+  audioNextStart = audioContext
+    ? audioContext.currentTime
+    : 0;
+
+  for (const source of activeAudioSources) {
+
+    try {
+      source.stop();
+    } catch (_) {}
+  }
+
+  activeAudioSources.clear();
+
+  pinkActive = false;
+  speaking = false;
+
+  if (pinkResetTimer) {
+    clearTimeout(pinkResetTimer);
+    pinkResetTimer = null;
+  }
+
+  updateMiniBotFace();
+}
+
+
+/* =====================================
+   MICROPHONE
+===================================== */
+
+async function startMicrophone() {
+
+  if (micReady) return;
+
+  showStatus("Requesting microphone permission...");
+
+  micStream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+      channelCount: 1,
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true
+    }
+  });
+
+  micSource = audioContext.createMediaStreamSource(micStream);
+
+  micProcessor = audioContext.createScriptProcessor(
+    4096,
+    1,
+    1
+  );
+
+  micProcessor.onaudioprocess = (event) => {
+
+    if (
+      !ws ||
+      ws.readyState !== WebSocket.OPEN ||
+      !micReady
+    ) {
+      return;
+    }
+
+    const input =
+      event.inputBuffer.getChannelData(0);
+
+    const audio16k = resampleTo16k(
+      input,
+      audioContext.sampleRate
+    );
+
+    const pcm = floatTo16BitPCM(audio16k);
+
+    ws.send(JSON.stringify({
+      realtimeInput: {
+        audio: {
+          data: pcmToBase64(pcm),
+          mimeType: "audio/pcm;rate=16000"
+        }
+      }
+    }));
+  };
+
+  micSource.connect(micProcessor);
+
+  micMuteGain = audioContext.createGain();
+  micMuteGain.gain.value = 0;
+
+  micProcessor.connect(micMuteGain);
+  micMuteGain.connect(audioContext.destination);
+
+  micReady = true;
+
+  showStatus("Listening! Speak to MiniBot.");
+
+  updateMiniBotFace();
+}
+
+function stopMicrophone() {
+
+  micReady = false;
+
+  if (micProcessor) {
+    micProcessor.disconnect();
+    micProcessor.onaudioprocess = null;
+    micProcessor = null;
+  }
+
+  if (micMuteGain) {
+    micMuteGain.disconnect();
+    micMuteGain = null;
+  }
+
+  if (micSource) {
+    micSource.disconnect();
+    micSource = null;
+  }
+
+  if (micStream) {
+    micStream.getTracks().forEach(track => track.stop());
+    micStream = null;
+  }
+}
+
+
+/* =====================================
+   CONNECT TO GEMINI LIVE
+===================================== */
+
+async function startBot() {
+
+  if (isStarting || isConnected) return;
+
+  isStarting = true;
+
+  face.removeEventListener("click", startBot);
+
+  try {
+
+    showStatus("Starting MiniBot...");
+
+    if (
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ) {
+      throw new Error(
+        "Microphone unavailable. Use localhost or HTTPS."
+      );
+    }
+
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    await audioContext.resume();
+
+    showStatus("Getting secure Gemini token...");
+
+    const tokenResponse = await fetch(
+      "/api/token",
+      { cache: "no-store" }
+    );
+
+    if (!tokenResponse.ok) {
+      throw new Error(
+        "Token error: " + await tokenResponse.text()
+      );
+    }
+
+    const tokenData = await tokenResponse.json();
+
+    if (!tokenData.token) {
+      throw new Error("No token received from backend.");
+    }
+
+    showStatus("Connecting to Gemini Live...");
+
+    const wsURL =
+      "wss://generativelanguage.googleapis.com/ws/" +
+      "google.ai.generativelanguage.v1alpha." +
+      "GenerativeService.BidiGenerateContentConstrained" +
+      "?access_token=" +
+      encodeURIComponent(tokenData.token);
+
+    ws = new WebSocket(wsURL);
+
+    setupTimer = setTimeout(() => {
+
+      if (!isConnected) {
+
+        showStatus(
+          "Gemini setup timed out. Please refresh and retry."
+        );
+      }
+
+    }, 20000);
+
+
+    /* WebSocket opened */
+
+    ws.onopen = () => {
+
+      showStatus("Connected. Configuring MiniBot...");
+
+      ws.send(JSON.stringify({
+        setup: {
+          model: "models/" + MODEL,
+          generationConfig: {
+            responseModalities: ["AUDIO"]
+          }
+        }
+      }));
+    };
+
+
+    /* Receive Gemini messages */
+
+    ws.onmessage = async (event) => {
+
+      let message;
+
+      try {
+
+        const raw = event.data instanceof Blob
+          ? await event.data.text()
+          : event.data;
+
+        message = JSON.parse(raw);
+
+      } catch (error) {
+
+        showStatus("Could not read Gemini's response.");
+        console.error(error);
+
+        return;
+      }
+
+      if (message.error) {
+
+        showStatus(
+          "Gemini error: " + JSON.stringify(message.error)
+        );
+
+        console.error(message.error);
+
+        return;
+      }
+
+
+      /* Setup complete */
+
+      if (message.setupComplete) {
+
+        clearTimeout(setupTimer);
+
+        isConnected = true;
+
+        showStatus("Connected! MiniBot is welcoming you...");
+
+        ws.send(JSON.stringify({
+          clientContent: {
+            turns: [{
+              role: "user",
+              parts: [{
+                text:
+                  "Say exactly this short welcome, warmly and cheerfully: " +
+                  "Hey there! Welcome to our CS Department Exhibition! " +
+                  "I'm MiniBot. It's great to meet you! " +
+                  "Do not add any other introduction. Then stop speaking and listen."
+              }]
+            }],
+            turnComplete: true
+          }
+        }));
+
+        return;
+      }
+
+
+      /* Server content */
+
+      if (message.serverContent) {
+
+        const content = message.serverContent;
+
+
+        /* Read MiniBot's spoken output transcription */
+
+        if (
+          content.outputTranscription &&
+          content.outputTranscription.text
+        ) {
+
+          checkMiniBotOutputPhrase(
+            content.outputTranscription.text
+          );
+        }
+
+
+        /* Handle interruptions */
+
+        if (content.interrupted) {
+
+          stopPlayback();
+
+          minibotOutputText = "";
+
+          showStatus("Listening!");
+
+          return;
+        }
+
+
+        /* Audio output */
+
+        if (
+          content.modelTurn &&
+          content.modelTurn.parts
+        ) {
+
+          for (const part of content.modelTurn.parts) {
+
+            if (
+              part.inlineData &&
+              part.inlineData.data
+            ) {
+
+              showStatus("MiniBot is speaking...");
+
+              speaking = true;
+              updateMiniBotFace();
+
+              playGeminiAudio(part.inlineData.data);
+            }
+          }
+        }
+
+
+        /* End of MiniBot's response */
+
+        if (content.turnComplete) {
+
+          finishMiniBotFaceAfterAudio();
+
+          minibotOutputText = "";
+
+          if (!welcomeFinished) {
+
+            welcomeFinished = true;
+
+            try {
+
+              await startMicrophone();
+
+            } catch (error) {
+
+              showStatus(
+                "Microphone error: " + error.message
+              );
+            }
+
+          } else {
+
+            showStatus("Listening! Speak to MiniBot.");
+          }
+        }
+      }
+    };
+
+
+    /* WebSocket error */
+
+    ws.onerror = () => {
+
+      showStatus(
+        "WebSocket connection error. Check internet or Gemini access."
+      );
+    };
+
+
+    /* WebSocket closed */
+
+    ws.onclose = (event) => {
+
+      clearTimeout(setupTimer);
+
+      showStatus(
+        "Connection closed. Code: " +
+        event.code + ". " +
+        (event.reason || "No additional reason.")
+      );
+
+      isConnected = false;
+
+      stopMicrophone();
+      stopPlayback();
+
+      if (!welcomeFinished) {
+
+        face.addEventListener(
+          "click",
+          startBot,
+          { once: true }
+        );
+      }
+    };
+
+  } catch (error) {
+
+    showStatus("MiniBot error: " + error.message);
+
+    console.error(error);
+
+    stopMicrophone();
+
+    if (ws) {
+      try {
+        ws.close();
+      } catch (_) {}
+    }
+
+    if (audioContext) {
+
+      try {
+        await audioContext.close();
+      } catch (_) {}
+
+      audioContext = null;
+    }
+
+    updateMiniBotFace();
+
+    face.addEventListener(
+      "click",
+      startBot,
+      { once: true }
+    );
+
+  } finally {
+
+    isStarting = false;
+  }
+}
+
+
+/* =====================================
+   START ELIOS WITH ONE TAP
+===================================== */
+
+face.addEventListener(
+  "click",
+  startBot,
+  { once: true }
+);
+
+</script>
+
+</body>
+</html>
